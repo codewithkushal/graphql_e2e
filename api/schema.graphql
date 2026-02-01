@@ -1,0 +1,25 @@
+type Product {
+    id: ID!
+    name: String!
+    price: Float!
+}
+
+type Order {
+    id: ID!
+    total: Float!
+    products: [Product!]!
+}
+
+type Query {
+    product(id: ID!): Product
+    products: [Product!]!
+}
+
+type Mutation {
+    createOrder(productIds: [ID!]!): Order
+}
+
+schema {
+    query: Query
+    mutation: Mutation
+}
